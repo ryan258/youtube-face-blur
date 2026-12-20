@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" viewBox="0 0 24 24" role="img" aria-labelledby="title desc">
+<title id="title">Caution</title><desc id="desc">A condition that needs the reader’s attention</desc>
+<path d="M11 4 3 19h18L13 4a1.13 1.13 0 0 0-2 0Zm1 6v4m0 2.5h.01" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>

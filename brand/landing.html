@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cuehush blurs detected faces in supported YouTube thumbnails. See a comparison and learn how to try the unpacked Chrome extension.">
+  <title>Cuehush · Face blur for YouTube thumbnails</title>
+  <link rel="stylesheet" href="brand.css">
+  <style>
+    .landing {
+      --landing-ink: var(--ink);
+      --landing-bone: var(--bone);
+      --landing-teal: var(--mint);
+      --landing-moss: var(--moss);
+      --landing-border: #a6b6ab;
+      --landing-orange: var(--ember);
+      margin: 0;
+      background: var(--landing-bone);
+      color: var(--landing-ink);
+      font-family: var(--body);
+      line-height: 1.55;
+    }
+    .landing * { box-sizing: border-box; }
+    .landing a { color: inherit; text-underline-offset: .2em; }
+    .landing a:focus-visible {
+      outline: 3px solid var(--landing-orange);
+      outline-offset: 5px;
+    }
+    .landing .skip {
+      position: absolute;
+      inset: .5rem auto auto .5rem;
+      z-index: 1;
+      padding: .65rem 1rem;
+      background: var(--landing-bone);
+      transform: translateY(-150%);
+    }
+    .landing .skip:focus { transform: none; }
+    .landing-shell { width: min(100% - 3rem, 78rem); margin-inline: auto; }
+    .landing-header { border-bottom: 1px solid var(--landing-border); }
+    .landing-header .landing-shell,
+    .landing-footer .landing-shell {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: .5rem 1.25rem;
+      flex-wrap: wrap;
+      padding-block: .85rem;
+    }
+    .landing-header img { display: block; width: 10.25rem; height: auto; }
+    .landing-header nav {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 1.35rem;
+      font-size: .94rem;
+      font-weight: 650;
+    }
+    .landing-header nav a { display: inline-flex; align-items: center; min-height: 44px; }
+    .landing-hero {
+      display: grid;
+      grid-template-columns: minmax(0, 4fr) minmax(0, 5fr);
+      align-items: center;
+      gap: clamp(1.5rem, 5vw, 5.5rem);
+      padding-block: clamp(2.5rem, 8vw, 7rem);
+    }
+    .landing .landing-kicker,
+    .landing .landing-label {
+      font-family: ui-monospace, Menlo, monospace;
+      letter-spacing: .075em;
+      font-size: .78rem;
+      font-weight: 650;
+      text-transform: uppercase;
+    }
+    .landing .landing-kicker { color: var(--landing-orange); margin: 0 0 1.1rem; }
+    .landing .landing-title {
+      max-width: 9.5ch;
+      margin: 0;
+      font-size: clamp(3.2rem, 7.2vw, 6.85rem);
+      font-weight: 750;
+      line-height: .95;
+      letter-spacing: -.07em;
+    }
+    .landing .landing-lead {
+      max-width: 33ch;
+      margin: 1.35rem 0 1.5rem;
+      font-size: clamp(1.16rem, 2.1vw, 1.42rem);
+      line-height: 1.45;
+    }
+    .landing .landing-action {
+      display: inline-flex;
+      align-items: center;
+      min-height: 3rem;
+      padding: .65rem 1.05rem;
+      border-radius: .35rem;
+      background: var(--landing-ink);
+      color: var(--landing-bone);
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .landing .landing-action:hover { text-decoration: underline; }
+    .landing .landing-fine { margin: .65rem 0 0; font-size: .95rem; color: var(--landing-moss); }
+    .landing-demo {
+      padding: clamp(1rem, 2.5vw, 1.8rem);
+      background: var(--landing-ink);
+      color: var(--landing-bone);
+      border-radius: 1rem;
+    }
+    .landing-demo h2 {
+      margin: 0 0 1rem;
+      font-size: clamp(1.5rem, 2.7vw, 2.35rem);
+      font-weight: 700;
+      line-height: 1.05;
+      letter-spacing: -.035em;
+    }
+    .landing-frames {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: .85rem;
+    }
+    .landing-frames figure { margin: 0; min-width: 0; }
+    .landing-frames img {
+      display: block;
+      width: 100%;
+      height: auto;
+      border-radius: .35rem;
+      background: var(--landing-teal);
+    }
+    .landing-frames figcaption {
+      padding-top: .55rem;
+      color: var(--landing-teal);
+    }
+    .landing-demo > p { margin: .9rem 0 0; max-width: 50ch; font-size: .95rem; }
+    .landing-info {
+      padding-block: clamp(2rem, 4vw, 4rem);
+      background: var(--landing-teal);
+    }
+    .landing-info .landing-shell,
+    .landing-setup {
+      display: grid;
+      grid-template-columns: minmax(0, 3fr) minmax(0, 5fr);
+      gap: clamp(1rem, 5vw, 5rem);
+    }
+    .landing-info h2,
+    .landing-setup h2 {
+      margin: 0;
+      font-size: clamp(1.75rem, 4vw, 3.25rem);
+      font-weight: 750;
+      line-height: 1.04;
+      letter-spacing: -.045em;
+    }
+    .landing-info p:first-child,
+    .landing-setup ol { margin-top: 0; }
+    .landing-info p:last-child { margin-bottom: 0; }
+    .landing-setup { padding-block: clamp(2rem, 5vw, 5rem); }
+    .landing-setup ol { padding-inline-start: 1.4rem; }
+    .landing-setup li { margin-bottom: .7rem; }
+    .landing-setup code {
+      color: inherit;
+      font-size: .9em;
+      overflow-wrap: anywhere;
+    }
+    .landing-footer { border-top: 1px solid var(--landing-border); }
+    .landing-footer p { margin: 0; color: var(--landing-moss); }
+    @media (max-width: 57rem) {
+      .landing-hero { grid-template-columns: 1fr; }
+      .landing .landing-title { max-width: 16ch; }
+    }
+    @media (max-width: 35rem) {
+      .landing-shell { width: calc(100% - 2rem); }
+      .landing-frames,
+      .landing-info .landing-shell,
+      .landing-setup { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body class="landing">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="landing-header">
+    <div class="landing-shell">
+      <a href="#main"><img src="assets/logos/primary.svg" alt="Cuehush" width="305" height="80"></a>
+      <nav aria-label="On this page">
+        <a href="#how">How it works</a>
+        <a href="#setup">Setup</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main" tabindex="-1">
+    <div class="landing-shell landing-hero">
+      <div>
+        <p class="landing-kicker">Face blur for YouTube thumbnails</p>
+        <h1 class="landing-title">Turn down the faces.</h1>
+        <p class="landing-lead">Cuehush automatically blurs detected faces in supported thumbnails as you browse. The scene and video title stay visible.</p>
+        <a class="landing-action" href="#setup">See unpacked setup</a>
+        <p class="landing-fine">For desktop Chrome · MIT licensed</p>
+      </div>
+
+      <section class="landing-demo" aria-labelledby="compare">
+        <h2 id="compare">Keep the thumbnail. Soften the face.</h2>
+        <div class="landing-frames">
+          <figure>
+            <img src="assets/demo/original.svg" alt="Desk Reset thumbnail with a person’s facial features visible beside the title" width="640" height="360">
+            <figcaption class="landing-label">Original</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/demo/softened.svg" alt="The same Desk Reset thumbnail with the face softened and the title and background still visible" width="640" height="360">
+            <figcaption class="landing-label">Face blurred</figcaption>
+          </figure>
+        </div>
+        <p>Illustrated example of the face-only blur.</p>
+      </section>
+    </div>
+
+    <section class="landing-info" aria-labelledby="how">
+      <div class="landing-shell">
+        <h2 id="how">How it works</h2>
+        <div>
+          <p>When a supported thumbnail comes into view, Chrome retrieves the image. A face detector bundled with the extension looks for faces and applies the blur in your browser.</p>
+          <p>Some faces may stay visible while the image loads or when the detector misses them. The blur applies to static previews.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="landing-shell landing-setup" aria-labelledby="setup">
+      <div>
+        <h2 id="setup">Try the unpacked extension</h2>
+        <p class="landing-fine">Manual setup in desktop Chrome.</p>
+      </div>
+      <div>
+        <ol>
+          <li>Use this project folder, or open the <a href="https://github.com/ryan258/youtube-face-blur">source repository</a> and choose <strong>Code</strong>, then <strong>Download ZIP</strong>. Unzip the download. Earlier copies may still use the name <strong>YouTube Thumbnail Face Blur</strong>.</li>
+          <li>Open <code>chrome://extensions/</code> and turn on <strong>Developer mode</strong>.</li>
+          <li>Select <strong>Load unpacked</strong> and choose the folder containing <code>manifest.json</code>.</li>
+          <li>Look for <strong>Cuehush</strong> and its crop mark icon in Chrome’s extension manager. Open or refresh YouTube.</li>
+        </ol>
+        <p>Already loaded this folder? Choose <strong>Reload</strong> on its extension card to see the Cuehush name and icon, then refresh YouTube.</p>
+        <p>To pause face blur, disable the extension in Chrome’s extension manager and refresh YouTube.</p>
+      </div>
+    </section>
+  </main>
+
+  <footer class="landing-footer">
+    <div class="landing-shell">
+      <p>Landing page prototype · Cuehush</p>
+      <a href="index.html">Return to the brand guide</a>
+    </div>
+  </footer>
+</body>
+</html>

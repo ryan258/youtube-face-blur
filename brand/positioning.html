@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Cuehush market position, competitor comparison, and SWOT.">
+  <title>Cuehush · Market position and SWOT</title>
+  <link rel="icon" href="assets/icons/icon-32.png">
+  <link rel="stylesheet" href="brand.css">
+</head>
+<body class="guide">
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="top">
+    <div class="wrap">
+      <a href="index.html"><img src="assets/logos/primary.svg" alt="Cuehush brand kit" width="305" height="80"></a>
+      <nav aria-label="Brand kit">
+        <a href="index.html">Visual identity</a>
+        <a href="marketing.html">Marketing guide</a>
+        <a href="landing.html">Landing prototype</a>
+      </nav>
+    </div>
+  </header>
+  <main class="wrap report" id="main">
+    <p class="eyebrow">Research &amp; release strategy</p>
+<section id="cuehush-preserves-context-in-youtube-thumbnails" class="level1">
+<h1>Cuehush preserves context in YouTube thumbnails</h1>
+<p><strong>Market position and SWOT · November 12, 2026</strong></p>
+<p>Cuehush has a clear role for desktop Chrome viewers who find thumbnail faces distracting and still want to see the rest of the image. Position it as <strong>face blur for YouTube thumbnails</strong>. Pair the line <strong>“Turn down the faces.”</strong> with a matched comparison and a literal explanation: “Cuehush automatically blurs detected faces in YouTube thumbnails as you browse.” The face region is the unit of change. That gives viewers a reason to choose it over a replacement image or a hidden feed, even though a direct competitor already masks people in thumbnails. The case for public distribution rests on showing a reliable effect and making the extension’s permissions and data handling easy to understand. Today, the project documents an unpacked installation, and its behavior on the current live site remains unverified in this review. <a href="../README.md">Project README</a> <a href="../content.js">Content script</a> <a href="https://chromewebstore.google.com/detail/facemask-for-youtube/hiacpbikbbdckcdegnedkkchlndnmeeg">FaceMask for YouTube</a></p>
+<section id="viewers-can-keep-the-original-thumbnails-context" class="level2">
+<h2>Viewers can keep the original thumbnail’s context</h2>
+<p>A useful first audience is people who come to YouTube looking for a tutorial, review or explanation and want to keep the visual cues that help them choose, such as an object, diagram or location. The same image before and after the blur can demonstrate that difference quickly. Show ordinary use cases alongside more expressive thumbnails so viewers can see that the detector responds to <strong>faces</strong>, regardless of the title or the creator’s intent. Detection can miss faces or blur an unintended region. The project has no comparative accuracy or attention outcome data. <a href="../content.js#L390">Content script</a> <a href="../content.js#L449">Thumbnail processing</a></p>
+<div class="table-scroll" role="region" aria-label="Competitive alternatives" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Option</th>
+<th>What viewers get</th>
+<th>Why that matters for Cuehush</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>FaceMask for YouTube</td>
+<td>The developer describes masks over detected human figures, with appearance settings and individual reveal.</td>
+<td>Closest direct competitor. Cuehush’s distinguishing behavior is the blur treatment on detected face regions. FaceMask also advertises controls the current Cuehush build lacks. <a href="https://chromewebstore.google.com/detail/facemask-for-youtube/hiacpbikbbdckcdegnedkkchlndnmeeg">Store listing</a></td>
+</tr>
+<tr>
+<td>DeArrow and Unclickbait</td>
+<td>DeArrow crowdsources titles and replacement frames. Unclickbait typically swaps the entire thumbnail for a midpoint frame.</td>
+<td>Better fit when a viewer wants another image or less sensational titles. The original image and title give Cuehush a different use case. <a href="https://dearrow.ajay.app/">DeArrow</a> <a href="https://unclickbait.app/">Unclickbait</a></td>
+</tr>
+<tr>
+<td>Swiyde, Unhook and native YouTube controls</td>
+<td>Swiyde covers thumbnails, Unhook hides whole sections, and YouTube provides recommendation feedback and history controls.</td>
+<td>Better fit when a viewer wants fewer images, feed sections or recommendations. Cuehush applies a visual treatment to the image already on the page. <a href="https://swiyde.com/">Swiyde</a> <a href="https://chromewebstore.google.com/detail/unhook-remove-youtube-rec/khncfooichmfjbepaaaebmommgaepoid?hl=en-GB">Unhook</a> <a href="https://support.google.com/youtube/answer/6342839?hl=en">YouTube Help</a></td>
+</tr>
+<tr>
+<td>Face Blur for Videos</td>
+<td>The developer describes face blur during playback.</td>
+<td>Keep “thumbnails” beside the brand name in discovery copy so people can tell where the blur appears. <a href="https://chromewebstore.google.com/detail/face-blur-for-videos/incekmibbobgmjippaidfkocjgefibgc">Store listing</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>The retrieved Chrome Web Store pages showed <strong>100,000 users for DeArrow and 1,000,000 for Unhook</strong>. FaceMask’s page showed <strong>10 users and no ratings</strong>. These rounded counts show adoption of broader YouTube customization tools. They leave demand for face-specific blur, retention and willingness to pay unresolved. The evidence supports a focused open-source release path if Ryan chooses to share it. <a href="https://chromewebstore.google.com/detail/dearrow-better-titles-and/enamippconapkdmgfgjchkhakpfinmaj?hl=en">DeArrow store listing</a> <a href="https://chromewebstore.google.com/detail/unhook-remove-youtube-rec/khncfooichmfjbepaaaebmommgaepoid?hl=en-GB">Unhook store listing</a> <a href="https://chromewebstore.google.com/detail/facemask-for-youtube/hiacpbikbbdckcdegnedkkchlndnmeeg">FaceMask store listing</a></p>
+</section>
+<section id="the-swot-favors-a-focused-release" class="level2">
+<h2>The SWOT favors a focused release</h2>
+<div class="table-scroll" role="region" aria-label="SWOT matrix" tabindex="0">
+<table>
+<thead>
+<tr>
+<th>Quadrant</th>
+<th>Evidence</th>
+<th>Implication</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Strengths</strong></td>
+<td>The source runs a bundled face detector in the browser, blurs detected regions on a canvas, and limits queued work. The repository carries an MIT license. <a href="../content.js#L390">Content script</a> <a href="../content.js#L657">Model initialization</a> <a href="../LICENSE">License</a></td>
+<td>A matched image pair can explain the core behavior without a tutorial. Readable source and a precise data statement let a viewer inspect what the extension does.</td>
+</tr>
+<tr>
+<td><strong>Weaknesses</strong></td>
+<td>The documented path uses Chrome’s developer mode and “Load unpacked.” The manifest declares no extension toolbar action or options page. Detection and processing use device resources, and there is no current live acceptance or performance result in this review. <a href="../README.md#install-in-desktop-chrome">Installation</a> <a href="../manifest.json">Manifest</a> <a href="../content.js#L405">Content script</a></td>
+<td>Early testers need a clear install, reload and disable path. Describe the effect as best effort. If disabling through Chrome repeatedly interrupts use, a single accessible toggle is a more relevant follow-up than a settings suite.</td>
+</tr>
+<tr>
+<td><strong>Opportunities</strong></td>
+<td>The alternatives make the tradeoff visible between a region blur, a replacement image, and a hidden feed. Chrome’s listing guidance supports clear product imagery and accurate capability descriptions. <a href="https://dearrow.ajay.app/">DeArrow</a> <a href="https://swiyde.com/">Swiyde</a> <a href="https://developer.chrome.com/docs/webstore/best-listing">Chrome listing guidance</a></td>
+<td>Use an original before-and-after visual on the repository and search-oriented wording such as “blur faces in YouTube thumbnails.” Test whether a few opt-in users can explain the effect, install it and use it again for a task they already do.</td>
+</tr>
+<tr>
+<td><strong>Threats</strong></td>
+<td>DeArrow has patched a thumbnail selector after a YouTube change. Adjacent products already offer broad controls, and FaceMask offers selective treatment. Chrome review requires accurate listings and minimum necessary permissions. <a href="https://github.com/ajayyy/DeArrow/commit/efa73f536c5aa77df0805c9d426a42d0c31fe17f">DeArrow repair</a> <a href="https://chromewebstore.google.com/detail/facemask-for-youtube/hiacpbikbbdckcdegnedkkchlndnmeeg">FaceMask store listing</a> <a href="https://developer.chrome.com/docs/webstore/program-policies/policies">Chrome program policies</a></td>
+<td>Expect maintenance when YouTube changes its page structure. Verify the surfaces named in the copy, avoid untested compatibility claims, and treat permissions and listing review as prerequisites to a store release.</td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+<section id="proof-should-precede-distribution" class="level2">
+<h2>Proof should precede distribution</h2>
+<p><strong>First, verify the personal workflow.</strong> On the owner’s actual desktop Chrome setup, compare the extension enabled and disabled on the surfaces you plan to describe. Check first load, scroll and navigation, recognizable faces and misses, and thumbnails with no faces. The proposed bar for a broader release is that the main browsing path keeps working, thumbnails remain usable, and the effect is repeatable on every advertised surface without a persistent slowdown on the reference machine. Record an issue if any of those checks fails. Capture genuine before-and-after views from the verified build using original or cleared material.</p>
+<p><strong>Then, document what the submitted build handles.</strong> “Face detection and blur happen in your browser” fits the reviewed application source. It obtains the thumbnail source URL, can fetch the image, loads a model bundled with the extension and caches generated results temporarily. The manifest declares access to YouTube, ytimg and gstatic hosts. Confirm which grants the package actually needs and inspect request destinations before making broader privacy claims. The application source shows no apparent developer analytics or upload endpoint, and this review did not inspect package network traffic or audit the entire vendored library. For a store submission, keep the privacy policy, dashboard disclosures, consent flow if applicable, and package behavior aligned. Pause submission if the project owner cannot explain the grants and data flow precisely or supply a genuine product screenshot. <a href="../content.js#L305">Content script</a> <a href="../manifest.json">Manifest</a> <a href="https://developer.chrome.com/docs/webstore/cws-dashboard-privacy">Chrome privacy fields</a> <a href="https://developer.chrome.com/docs/webstore/program-policies/user-data-faq">Chrome user data FAQ</a> <a href="https://developer.chrome.com/docs/webstore/images">Chrome listing images</a></p>
+<p><strong>Share the repository first, then decide whether store distribution serves the project.</strong> Ask a few opt-in desktop Chrome viewers to install, recognize the effect, turn it off, and use it again in a real browsing session. Collect voluntary comments and reproduction steps. Keep distribution narrow if people repeatedly mistake the tool for a video editor, cannot see the effect, or cannot turn it off without help. Hold the Store badge and install CTA until the extension has a live listing. <a href="https://developer.chrome.com/docs/webstore/branding">Chrome Web Store branding guidance</a> <a href="https://developer.chrome.com/docs/webstore/review-process">Chrome Web Store review process</a></p>
+</section>
+<section id="use-cuehush-as-the-working-name" class="level2">
+<h2>Use Cuehush as the working name</h2>
+<p>The naming screen found an existing FrameHush image and video service. Exact-phrase queries for Cuehush and Cue Hush returned no matches in the indexes reviewed on November 12, 2026. Cuehush is a reasonable working name pending a more thorough availability check before public adoption. Keep the product name independent and use YouTube and Chrome descriptively in compatibility copy. <a href="https://www.framehush.com/">FrameHush</a> <a href="../research_notes/Thumbnail%20extension%20market%20position/alternatives.md#do-candidate-names-have-obvious-collisions">Naming screen</a> <a href="https://about.google/brand-resource-center/guidance/">Google brand guidance</a></p>
+<p>The research used current public listings, official Chrome and YouTube documentation, and the local worktree. Competitor functions come from published descriptions except where a source change is cited. Runtime comparisons, accessibility outcomes, market size and trademark clearance remain open. <a href="../research_notes/Thumbnail%20extension%20market%20position/alternatives.md">Competitive research</a> <a href="../research_notes/Thumbnail%20extension%20market%20position/distribution.md">Distribution research</a></p>
+</section>
+</section>
+  </main>
+  <footer class="wrap">
+    <a href="../reports/Thumbnail%20extension%20market%20position.md">Markdown source</a> ·
+    <a href="index.html">Return to the brand kit</a>
+  </footer>
+</body>
+</html>

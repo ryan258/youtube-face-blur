@@ -1,0 +1,72 @@
+[
+  {
+    "id": "face-soften",
+    "label": "Face blur",
+    "usage": "Detected face region was softened"
+  },
+  {
+    "id": "thumbnail",
+    "label": "Thumbnail",
+    "usage": "A video preview or retained image context"
+  },
+  {
+    "id": "compare",
+    "label": "Before and after",
+    "usage": "Pair showing original and softened samples"
+  },
+  {
+    "id": "device",
+    "label": "Runs on device",
+    "usage": "The detector runs in the browser"
+  },
+  {
+    "id": "source",
+    "label": "Source code",
+    "usage": "Link to the source repository"
+  },
+  {
+    "id": "download",
+    "label": "Download",
+    "usage": "Download an actual file"
+  },
+  {
+    "id": "install",
+    "label": "Install steps",
+    "usage": "Open the local installation instructions"
+  },
+  {
+    "id": "refresh",
+    "label": "Refresh",
+    "usage": "Reload the page or retry a documented step"
+  },
+  {
+    "id": "external",
+    "label": "External link",
+    "usage": "Opens another site"
+  },
+  {
+    "id": "info",
+    "label": "Information",
+    "usage": "A limitation or explanation"
+  },
+  {
+    "id": "warning",
+    "label": "Caution",
+    "usage": "A condition that needs the reader’s attention"
+  },
+  {
+    "id": "check",
+    "label": "Confirmed",
+    "usage": "A completed check, paired with a label"
+  },
+  {
+    "id": "close",
+    "label": "Close",
+    "usage": "Dismiss an actual interface element"
+  },
+  {
+    "id": "arrow-right",
+    "label": "Next",
+    "usage": "A link to the next step"
+  }
+]
