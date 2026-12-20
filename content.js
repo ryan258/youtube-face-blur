@@ -104,13 +104,15 @@
   }
 
   function isProcessableSource(url) {
-    if (!url || isSyntheticSource(url)) return false;
-
-    // Skip animated thumbnails (hover previews)
-    if (url.includes("/an_webp/") || url.includes(".mp4") || url.includes(".webm")) {
+    // Page markup supplies these URLs. Fetch only static HTTPS images on YouTube's thumbnail CDN.
+    try {
+      const source = new URL(url);
+      return source.protocol === "https:" && !source.port && !source.username && !source.password &&
+        /^i[1-4]?\.ytimg\.com$/.test(source.hostname) &&
+        !source.pathname.includes("/an_webp/") && !/\.(mp4|webm)(?:$|\/)/i.test(source.pathname);
+    } catch {
       return false;
     }
-    return true;
   }
 
   /**
@@ -312,7 +314,12 @@
     const timeoutId = window.setTimeout(() => controller.abort(), FETCH_TIMEOUT);
 
     try {
-      const response = await fetch(imageUrl, { signal: controller.signal });
+      const response = await fetch(imageUrl, {
+        signal: controller.signal,
+        credentials: "omit",
+        referrerPolicy: "no-referrer",
+        redirect: "error",
+      });
       if (!response.ok) {
         throw new Error(`Failed to fetch image: ${response.status} ${response.statusText}`);
       }
@@ -468,6 +475,7 @@
     try {
       const { image, objectUrl: createdObjectUrl } = await createUntaintedImage(source);
       objectUrl = createdObjectUrl;
+      if (!thumbnail.isConnected || getThumbnailSource(thumbnail) !== source) return;
 
       if (image.naturalWidth === 0 || image.naturalHeight === 0) {
         markThumbnailProcessed(thumbnail, source, STATUS.CLEAN);
@@ -488,6 +496,7 @@
 
       // Run our dual-tier face detection
       const detections = await detectFaces(canvas);
+      if (!thumbnail.isConnected || getThumbnailSource(thumbnail) !== source) return;
 
       if (detections.length === 0) {
         markThumbnailProcessed(thumbnail, source, STATUS.CLEAN);
@@ -521,6 +530,8 @@
         applyBlurredImage(thumbnail, source, dataUrl);
       }
     } catch (error) {
+      // A recycled node belongs to its newer source, including retry state.
+      if (!thumbnail.isConnected || getThumbnailSource(thumbnail) !== source) return;
       if (error.name === "AbortError") {
         console.warn("[YouTube Face Blur] Timed out fetching thumbnail", source);
       } else if (error instanceof TypeError) {
@@ -553,7 +564,9 @@
         canvas.width = 0;
         canvas.height = 0;
       }
-      delete thumbnail.dataset.faceBlurProcessingSource;
+      if (thumbnail.dataset.faceBlurProcessingSource === source) {
+        delete thumbnail.dataset.faceBlurProcessingSource;
+      }
     }
   }
 
@@ -670,11 +683,24 @@
     console.error("[YouTube Face Blur] Failed to load face detection model");
   }
 
+  async function startAfterConsent() {
+    try {
+      const { faceBlurEnabled } = await chrome.storage.local.get("faceBlurEnabled");
+      if (faceBlurEnabled !== true) return;
+
+      // Load the packaged library only after consent. Its browser setup can inspect the page URL.
+      await import(chrome.runtime.getURL("face-api.min.js"));
+      await loadModelsWithRetry();
+    } catch (error) {
+      console.error("[YouTube Face Blur] Could not start face blur", error);
+    }
+  }
+
   // --- ENTRY POINT ---
   if (document.readyState === "loading") {
-    document.addEventListener("DOMContentLoaded", () => loadModelsWithRetry(), { once: true });
+    document.addEventListener("DOMContentLoaded", startAfterConsent, { once: true });
   } else {
-    loadModelsWithRetry();
+    void startAfterConsent();
   }
 })();
 

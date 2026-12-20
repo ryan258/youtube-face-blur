@@ -1,20 +1,29 @@
 {
   "manifest_version": 3,
-  "name": "YouTube Thumbnail Face Blur",
+  "name": "Thumbnail Face Blur",
   "version": "1.0",
-  "description": "Blurs faces in YouTube thumbnails",
-  "host_permissions": [
-    "*://*.youtube.com/*",
-    "*://*.ytimg.com/*",
-    "*://*.gstatic.com/*"
-  ],
+  "description": "Automatic face blur for YouTube™ thumbnails, for use with Google Chrome™. Processing runs in your browser.",
+  "icons": {
+    "16": "brand/assets/icons/icon-16.png",
+    "32": "brand/assets/icons/icon-32.png",
+    "48": "brand/assets/icons/icon-48.png",
+    "128": "brand/assets/icons/icon-128.png"
+  },
+  "action": {
+    "default_title": "Thumbnail Face Blur",
+    "default_icon": {
+      "16": "brand/assets/icons/icon-16.png",
+      "32": "brand/assets/icons/icon-32.png"
+    },
+    "default_popup": "popup.html"
+  },
+  "permissions": ["storage"],
   "content_scripts": [
     {
       "matches": [
-        "*://*.youtube.com/*"
+        "https://www.youtube.com/*"
       ],
       "js": [
-        "face-api.min.js",
         "content.js"
       ],
       "run_at": "document_idle"
@@ -23,10 +32,12 @@
   "web_accessible_resources": [
     {
       "resources": [
-        "models/*"
+        "face-api.min.js",
+        "models/tiny_face_detector_model-weights_manifest.json",
+        "models/tiny_face_detector_model-shard1"
       ],
       "matches": [
-        "*://*.youtube.com/*"
+        "https://www.youtube.com/*"
       ]
     }
   ],

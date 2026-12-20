@@ -1,0 +1,65 @@
+:root {
+  color-scheme: light;
+  background: #f5f2e9;
+  color: #142b2e;
+  font: 100% / 1.45 "Avenir Next", system-ui, sans-serif;
+}
+
+body {
+  width: min(21rem, 100vw);
+  margin: 0;
+}
+
+main { padding: 1rem; }
+
+header {
+  display: flex;
+  gap: .7rem;
+  align-items: center;
+  margin-bottom: .9rem;
+}
+
+header img { flex: 0 0 auto; }
+header p { margin: 0; }
+h1 { margin: 0; font-size: 1.5rem; line-height: 1.15; }
+p { margin: .75rem 0; }
+
+button {
+  min-height: 2.75rem;
+  padding: .5rem .85rem;
+  border: 1px solid #142b2e;
+  border-radius: .35rem;
+  background: #142b2e;
+  color: #f5f2e9;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+button:disabled { opacity: .65; cursor: default; }
+
+#status {
+  padding: .6rem .7rem;
+  border-radius: .3rem;
+  background: #c5eae0;
+  overflow-wrap: anywhere;
+}
+
+:focus-visible {
+  outline: 3px solid #ae3d28;
+  outline-offset: 3px;
+}
+
+nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: .25rem 1.1rem;
+}
+
+a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2.75rem;
+  color: #142b2e;
+  text-underline-offset: .2em;
+}

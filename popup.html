@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Thumbnail Face Blur</title>
+  <link rel="stylesheet" href="popup.css">
+  <script src="popup.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <img src="brand/assets/icons/icon-48.png" width="48" height="48" alt="">
+      <div>
+        <h1>Thumbnail Face Blur</h1>
+        <p>For YouTube thumbnails</p>
+      </div>
+    </header>
+
+    <p>This extension reads thumbnail image addresses on YouTube as previews come into view. It may request the originals from YouTube’s HTTPS image servers. It uses a bundled model to detect faces, then blurs those areas in Chrome.</p>
+    <p>The extension saves only your enable choice in its settings.</p>
+
+    <button id="enable" type="button" disabled>Enable face blur</button>
+    <p id="status" role="status" tabindex="-1">Checking whether face blur is enabled…</p>
+    <p id="pause" hidden>To pause it later, turn off Thumbnail Face Blur in Chrome’s extension manager and refresh YouTube.</p>
+
+    <nav aria-label="Extension resources">
+      <a href="https://github.com/ryan258/youtube-face-blur/blob/main/PRIVACY.md" target="_blank" rel="noopener noreferrer">Privacy policy</a>
+      <a href="https://github.com/ryan258/youtube-face-blur/issues" target="_blank" rel="noopener noreferrer">Support</a>
+    </nav>
+  </main>
+</body>
+</html>
