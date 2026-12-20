@@ -1,196 +1,56 @@
-# YouTube Thumbnail Face Blur
+# Thumbnail Face Blur
 
-## Stop Getting Manipulated By Clickbait Faces
+Thumbnail Face Blur is a desktop Chrome extension that automatically blurs detected faces in supported static thumbnails on `https://www.youtube.com/` after you enable it. You can still see the scene and read the video title. Face detection and blur run in your browser.
 
-Tired of the endless parade of shocked expressions, exaggerated reactions, and AI-generated faces screaming for your attention? Every thumbnail designed to trigger you, distract you, and drag you down a rabbit hole you didn't ask for?
+## Install in desktop Chrome
 
-**Your brain deserves better.**
+1. Use this project folder, or open [the GitHub repository](https://github.com/ryan258/youtube-face-blur), choose **Code → Download ZIP**, and unzip it. Keep `manifest.json`, the scripts, `models/`, and `brand/assets/icons/` in the same project folder.
+2. Open `chrome://extensions/`, turn on **Developer mode**, then choose **Load unpacked** and select the folder containing `manifest.json`.
+3. In the Chrome toolbar, open **Extensions → Thumbnail Face Blur**. Read the brief disclosure and choose **Enable face blur**. Chrome remembers this choice on this device.
+4. Open YouTube at `https://www.youtube.com/` or refresh any YouTube tabs you already have open. Give thumbnails a moment to process.
 
-This Chrome extension automatically detects and blurs faces in YouTube thumbnails, giving you back control over what grabs your attention. Browse YouTube without the constant visual assault of clickbait faces engineered to hijack your focus.
+**Pause or resume.** Turn the extension off or on in `chrome://extensions/` and refresh any open YouTube tabs.
 
-### Why This Matters
+**Updating an unpacked copy.** Choose **Reload** on its card in `chrome://extensions/`, then refresh any open YouTube tabs. If you unzipped the update into a different folder, remove the old entry and use **Load unpacked** with the new folder.
 
-YouTube thumbnails have become a mental tax. Content creators have discovered that exaggerated facial expressions trigger our primal attention mechanisms - and they're weaponizing it. Every scroll becomes an exhausting gauntlet of manufactured outrage, fake surprise, and calculated shock.
+Some faces can go undetected, and YouTube layout changes can affect which images the extension reaches.
 
-This extension removes that noise. You can finally browse based on **what you actually want to watch**, not what some algorithm thinks will manipulate you into clicking.
+## How it works
 
-## What You Get
+The content script finds matching thumbnails and queues them as they approach the visible area, with a 250-pixel margin. It processes up to three thumbnail jobs at once per page by default. The bundled TinyFaceDetector model finds face regions, and the script blurs those regions in a canvas before displaying the result. The script watches for thumbnail changes as you scroll or move between YouTube pages.
 
-- **Instant Mental Relief**: No more visual clutter. No more manipulation. Just clean, distraction-free browsing.
-- **Automatic & Fast**: Processes thumbnails in real-time as you scroll. You won't even notice it working.
-- **100% Privacy**: Everything runs locally in your browser. Zero tracking. Zero data collection. Zero creepy surveillance.
-- **Lightweight Performance**: Smart lazy-loading means it only processes what you're actually looking at.
-- **Set & Forget**: Install once, benefit forever. No settings to fiddle with (unless you want to).
-
-## Installation
-
-**Quick Setup (5 minutes):**
-
-1. **Download this extension**
-   - Clone or download this repository to your computer
-
-2. **Verify the bundled assets are present**
-   - This repo already includes `face-api.min.js` and the `models/` directory needed for face detection
-   - If you copied the extension folder somewhere else, make sure those files came with it
-
-3. **Load the extension in Chrome**
-   - Open Chrome and type `chrome://extensions/` in the address bar
-   - Turn on "Developer mode" (toggle in the top right corner)
-   - Click "Load unpacked"
-   - Select the extension folder
-
-4. **Done!**
-   - Go to YouTube and watch the faces blur automatically
-   - No configuration needed
-
-## How It Works
-
-You install it. That's it. The extension does the rest.
-
-**Behind the scenes** (for the curious):
-- Uses a bundled face detection model to identify faces in thumbnails
-- Only processes thumbnails you're actually looking at (not the entire page)
-- Blurs detected faces automatically as you scroll
-- Handles YouTube's endless scroll, lazy-loaded `srcset` updates, and SPA navigation
-- Cleans up after itself to keep your browser running smoothly
-
-## Why This Extension is Fast
-
-Unlike basic image filters, this extension is **engineered for performance**:
-
-- **Smart Processing**: Only works on thumbnails near your screen, not everything on the page
-- **Parallel Power**: Processes multiple thumbnails at once without slowing down your browser
-- **Memory Safe**: Automatically cleans up resources, so your browser doesn't get sluggish
-- **Network Resilient**: Handles slow connections and retries failed operations automatically
-- **Optimized Detection**: Targets specific YouTube elements instead of scanning the entire page
-
-## Customization (Optional)
-
-Want more blur? Less blur? You can tweak it.
-
-Open `content.js` and modify these settings:
-
-- **`BLUR_INTENSITY`** (default: "18px") - How blurry the faces get. Higher = more blur.
-- **`FACE_BLUR_PADDING`** (default: 12) - Extra pixels blurred around faces. Increase if faces aren't fully covered.
-- **`MAX_CONCURRENT_PROCESSES`** (default: 3) - How many thumbnails get processed at once. Lower this if you have a slower computer.
-
-<details>
-<summary><strong>Advanced Settings (for power users)</strong></summary>
-
-- `FETCH_TIMEOUT` (default: 15000ms) - How long to wait for thumbnail images to load
-- `DEBOUNCE_DELAY` (default: 200ms) - Delay before processing new thumbnails after scrolling
-
-</details>
-
-## Technical Details (For Developers)
-
-Built with performance and privacy as first-class concerns:
-
-- **Manifest Version 3**: Uses the latest Chrome extension standards
-- **Content Security Policy**: Restricts scripts to prevent XSS attacks
-- **Face Detection**: TinyFaceDetector bounding-box detection
-- **Lazy Processing**: IntersectionObserver with a 250px viewport margin
-- **Parallel Processing**: Queue-based concurrency limiting (max 3 simultaneous)
-- **Result Reuse**: Caches processed thumbnails by source URL to avoid reprocessing duplicates
-- **Memory Management**: Automatic cleanup of canvases and object URLs
-- **Navigation Handling**: YouTube-specific event listeners (`yt-navigate-finish`), standard popstate, and source-aware thumbnail rescans
-- **Permissions**: Only requests access to `youtube.com`, `ytimg.com`, and `gstatic.com` - nothing more
-
-## Maintenance Note
-
-YouTube frequently updates its website structure and class names. If the extension stops working after a YouTube update, the selectors in `content.js` may need to be updated to match YouTube's current DOM structure.
-
-Current selectors:
-- `a#thumbnail img`
-- `ytd-thumbnail img`
-- `yt-lockup-view-model .yt-lockup-view-model__content-image img`
-- `yt-thumbnail-view-model img`
-- `ytd-rich-grid-media img.yt-core-image`
-- `ytd-video-renderer img.yt-core-image`
-- `ytd-compact-video-renderer img.yt-core-image`
-- `ytd-grid-video-renderer img.yt-core-image`
-- `ytd-playlist-renderer img.yt-core-image`
-- `ytd-radio-renderer img.yt-core-image`
-- `ytd-reel-item-renderer img.yt-core-image`
+The content script runs only on HTTPS pages at `www.youtube.com`. When it needs an original thumbnail, it requests the image over HTTPS from YouTube’s thumbnail CDN. These requests omit cookies and referrer information and reject redirects. The manifest uses no separate `host_permissions` entry. The only value saved to Chrome extension storage is your enable choice. Blurred results are cached temporarily in page memory. [Privacy policy](PRIVACY.md) · [Manifest](manifest.json) · [Content script](content.js)
 
 ## Troubleshooting
 
-### Faces aren't getting blurred?
+- **Faces still visible:** Open **Extensions → Thumbnail Face Blur** and check that face blur is enabled. Refresh your `www.youtube.com` tab and allow time for thumbnails to process. Check that the extension folder includes `face-api.min.js` and `models/`.
+- **Browsing feels slow:** Close extra YouTube tabs or lower `MAX_CONCURRENT_PROCESSES` as described below. Each open YouTube page can run its own detection.
+- **An entire page or thumbnail type stopped working:** Open the page’s Developer Tools console and check for thumbnail processing errors. A layout change can require updating `THUMBNAIL_SELECTOR` in `content.js`. If you report an issue, include the affected page type and any relevant error text, with private URLs or account details removed. [Report an issue](https://github.com/ryan258/youtube-face-blur/issues)
 
-**First, try this:**
-1. Refresh the page (Ctrl+R or Cmd+R)
-2. Make sure the unpacked extension still includes `face-api.min.js` and the `models/` folder
-3. Give it a few seconds after the page loads
+## Adjust the blur
 
-**Still not working?**
-- Open Developer Tools (F12), click the Console tab, and look for any red error messages
-- YouTube might have updated their layout - check the [GitHub repo](https://github.com/ryanjohnson/youtube-face-blur) for updates
+Edit these settings near the top of [`content.js`](content.js), then use the extension's **Reload** button in `chrome://extensions/` and refresh YouTube.
 
-### Browser feels slow?
+| Setting | Default | Effect |
+| --- | --- | --- |
+| `BLUR_INTENSITY` | `"18px"` | Blur strength within each detected region. |
+| `FACE_BLUR_PADDING` | `12` | Extra pixels around each detected face. |
+| `MAX_CONCURRENT_PROCESSES` | `3` | Maximum thumbnail jobs at once per page. Try `2` or `1` if browsing slows down. |
+| `FETCH_TIMEOUT` | `15000` | Maximum fetch time in milliseconds for a thumbnail source request. |
+| `DEBOUNCE_DELAY` | `200` | Delay in milliseconds before rescanning after thumbnail changes. |
 
-Face detection is CPU-intensive. Here's how to fix it:
-- Close unnecessary YouTube tabs (each one is processing faces)
-- Turn on hardware acceleration in Chrome settings (Settings → System → Use hardware acceleration)
-- Lower `MAX_CONCURRENT_PROCESSES` in content.js from 3 to 2 or 1
+## Work on the project
 
-## Privacy: Zero Compromises
+[The manifest](manifest.json) configures the extension, [the content script](content.js) handles detection and blur, and `face-api.min.js` and `models/` supply the local detector. Start with [the development roadmap](ROADMAP.md) for known maintenance areas. To clone locally:
 
-**Your data stays yours. Period.**
+```sh
+git clone https://github.com/ryan258/youtube-face-blur.git
+```
 
-This extension is built on a simple principle: **we don't want your data, and we don't need it.**
+Use the same unpacked installation steps to try a local edit. The extension loads from source. Node.js and `npm install` are for optional development tooling.
 
-- **100% Local Processing**: Every single face detection and blur operation happens entirely in your browser. Nothing leaves your computer.
-- **Zero Data Collection**: We don't collect it. We don't store it. We don't transmit it. Not your browsing history, not your watch history, not even anonymous usage stats.
-- **No Analytics**: No tracking pixels. No telemetry. No "anonymized" data harvesting. Absolutely nothing.
-- **No Network Calls**: The extension only touches YouTube to fetch thumbnail images for processing. That's it.
-- **Open Source**: The code is right here. Read it yourself. Verify everything we're saying.
+## Release resources
 
-**Why?** Because surveillance capitalism is exhausting, and you shouldn't have to trade your privacy for a better YouTube experience.
+The [Chrome Web Store worksheet](brand/submission/listing.md) contains listing copy and submission materials. The [SWOT and market position](reports/Thumbnail%20extension%20market%20position.md) and [early brand exploration](brand/index.html) document the research and design history.
 
-## Development
-
-### Prerequisites
-- [Node.js](https://nodejs.org/) (v16 or higher)
-- [npm](https://www.npmjs.com/)
-
-### Setup
-1. Clone the repository:
-   ```bash
-   git clone https://github.com/ryanjohnson/youtube-face-blur.git
-   ```
-2. Install dependencies (for linting/formatting):
-   ```bash
-   npm install
-   ```
-
-### Linting & Formatting
-- Run linter: `npm run lint`
-- Format code: `npm run format`
-
-### Project Structure
-- `content.js`: Main logic for face detection and blurring.
-- `models/`: Pre-trained face-api.js models.
-- `manifest.json`: Chrome extension configuration.
-- `face-api.min.js`: Face detection library.
-
----
-
-## Take Back Your Attention
-
-YouTube doesn't have to be an exhausting experience. You can browse for content you actually care about without getting visually assaulted by clickbait faces designed to manipulate you.
-
-Install this extension and reclaim your mental space.
-
-**Your focus is valuable. Protect it.**
-
----
-
-## Contributing
-
-Found a bug? Want to improve the face detection? Pull requests are welcome.
-
-See [ROADMAP.md](ROADMAP.md) for planned features and development progress.
-
-## License
-
-This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+The extension source is available under the [MIT License](LICENSE). See the [third-party notices](THIRD-PARTY-NOTICES.md) for the bundled detector and its dependencies.
